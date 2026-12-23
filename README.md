@@ -4,6 +4,11 @@ A configurable customer-support skill for Gmail and Shopify. Includes the
 workflow scripts, transaction journals, duplicate-action guards and synthetic
 regression tests, without a merchant's credentials, customer history or branding.
 
+The [writing and reply-quality guide](references/writing-guide.md) retains the
+warm, sympathetic, concise support style and final draft checks. Tailor the
+business identity, locale and policies, not the factual or action-verification
+safeguards.
+
 **Gmail API is the recommended email connection.** Use Shopify Admin API for
 unattended script access, or the official Shopify connector inside Claude for
 interactive order context. Connector credentials are not Python API credentials.

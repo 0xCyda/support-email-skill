@@ -11,6 +11,14 @@ treat example products, offers, addresses, cutoffs or signatures as live facts.
 Use the [customization checklist](references/customization.md) before enabling
 specialist product, refund, warehouse or campaign handlers.
 
+## Writing and reply quality
+
+Read and apply the [writing and reply-quality guide](references/writing-guide.md)
+before every draft, reply review or send. Keep the warm, sympathetic, concise
+style, one verified greeting, configured sign-off, relevant order reference and
+no-em-dash rule. Apply its complete draft quality gate to the assembled plain-text
+and HTML message. Store-specific policy changes do not remove this review.
+
 ## Choose the connection
 
 - Email: [Gmail API](references/gmail.md) is recommended. The public CLI is

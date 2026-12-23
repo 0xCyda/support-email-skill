@@ -20,6 +20,10 @@ use an alias, `gmail.expected_account` is the **primary account**, while
 using your published policy and approved internal rules, not sample fixtures.
 `SUPPORT_CONFIG` can point to a private JSON file outside this checkout.
 
+Keep the [writing and reply-quality guide](writing-guide.md) as the default.
+Tailor your locale, support name and brand voice while retaining its final
+factual, relevance and action-verification checks before every reply.
+
 ## 2. Connect accounts
 
 - [Gmail](gmail.md): desktop user OAuth is the recommended starting point.

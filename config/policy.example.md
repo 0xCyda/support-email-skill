@@ -3,6 +3,10 @@
 Replace every TODO before enabling live actions. This is not legal advice or a
 ready-made returns policy. Do not inherit a different merchant's offers or promises.
 
+Use the bundled [writing and reply-quality guide](../references/writing-guide.md)
+as the default voice and final draft checklist. Record explicit local style or
+locale changes below; a brand-voice TODO does not mean the writing guide is absent.
+
 - Business name, verified site and support addresses: TODO
 - Brand voice, sign-off and approved links: TODO
 - Markets, currencies and product/variant identifiers: TODO

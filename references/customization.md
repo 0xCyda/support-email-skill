@@ -2,6 +2,8 @@
 
 1. **Identity:** store name/domain, primary mailbox, verified aliases, signature,
    timezone and order prefix. Remove example domains from your private config.
+   Keep the [writing and reply-quality guide](writing-guide.md); customise its
+   locale and voice explicitly rather than discarding the reusable rules.
 2. **Policy:** fill in every TODO in your private policy. Use your real return
    addresses and market terms. No previous merchant's address, price, stockist
    promise, remedies or permissions are provided.
