@@ -27,7 +27,7 @@ class CourierDeliveryReplyTests(unittest.TestCase):
         self.evidence = {'carrier_name': 'Australia Post', 'destination_country_code': 'AU',
             'order_number': 'ORD12345', 'tracking_number': '36YPE325884201000931502',
             'checked_at': now.isoformat(), 'rendered_match': True, 'order_tracking_match': True,
-            'url': self.url, 'actual_event': 'Processing at facility, Perth WA',
+            'url': self.url, 'actual_event': 'Processing at facility, Example City',
             'estimated_delivery_start': self.start.isoformat(), 'estimated_delivery_end': end.isoformat(),
             'estimate_text': f'Expected {self.start.day} – {end.day} {self.start:%b}'}
         self.body = (f'Order ORD12345 is already with Australia Post. Australia Post estimates delivery '
@@ -42,7 +42,7 @@ class CourierDeliveryReplyTests(unittest.TestCase):
         support.validate_courier_delivery_reply(self.parent, [self.parent], self.body, self.evidence)
 
     def test_location_only_later_endpoint_or_missing_link_cannot_omit_eta(self):
-        for body in ('Order ORD12345 is being processed in Perth by Australia Post.\n' + self.url,
+        for body in ('Order ORD12345 is being processed in Example City by Australia Post.\n' + self.url,
                      self.body.replace(f'{self.start.day} {self.start:%B}', 'later next week'),
                      self.body.replace(self.url, ''), self.body + " We'll get back to you with an update."):
             with self.subTest(body=body), self.assertRaises(ValueError):

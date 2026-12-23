@@ -1159,20 +1159,20 @@ class ScanTests(unittest.TestCase):
                 self.assertEqual(support.is_pure_thank_you(message), expected)
 
     def test_manufacturing_origin_needs_human_review(self):
-        for body in ('SampleProduct insoles are manufactured in China.',
-                     'These are Chinese products.',
-                     'Our products are Australian-made.',
-                     'The insoles are made in Australia.'):
+        for body in ('SampleProduct items are manufactured in Exampleland.',
+                     'The country of origin is Exampleland.',
+                     'Our products are Exampleland-made.',
+                     'The items are made in Exampleland.'):
             with self.subTest(body=body), self.assertRaisesRegex(ValueError, 'human review'):
                 support.validate_plain_reply(body)
-        support.validate_plain_reply(_public_support.expand('__STORE_NAME__ is Australian owned and based in Perth.'))
+        support.validate_plain_reply(_public_support.expand('__STORE_NAME__ is locally owned and based in Example City.'))
 
     def test_origin_tracking_identifier_is_rejected_even_on_local_carrier(self):
         for body in (
-            'Tracking: LZ474544955CN',
-            'https://www.nzpost.co.nz/tools/tracking?trackid=LZ474544955CN',
-            'https://www.nzpost.co.nz/tools/tracking?trackid=LZ474544955%43%4e',
-            'https://www.nzpost.co.nz/tools/tracking?trackid=lz474544955cn',
+            'Tracking: ZZ000000001ZX',
+            'https://www.nzpost.co.nz/tools/tracking?trackid=ZZ000000001ZX',
+            'https://www.nzpost.co.nz/tools/tracking?trackid=ZZ000000001%5A%58',
+            'https://www.nzpost.co.nz/tools/tracking?trackid=zz000000001zx',
         ):
             with self.subTest(body=body), self.assertRaisesRegex(ValueError, 'Origin tracking identifier'):
                 support.validate_plain_reply(body)
@@ -1927,7 +1927,7 @@ class UpsellReplacementGuardTests(unittest.TestCase):
     def test_historical_sku_not_corrected_variant_and_exact_one_pair_size(self):
         import copy
         line = {'requires_shipping': True, 'title': 'SampleProduct Insoles', 'main_bundle_offer': False,
-                'sku': 'GR23.4-SWI', 'current_variant_sku': 'GR29.2-SWI', 'quantity': 1,
+                'sku': 'EXAMPLE-LEGACY-UPSELL', 'current_variant_sku': 'EXAMPLE-CURRENT-VARIANT', 'quantity': 1,
                 'current_quantity': 1, 'variant_title': 'M AU 11 / W AU 13'}
         order = {'line_items_complete': True, 'line_items': [line]}
         record = {'quantity': 1, 'warehouse_size': 'US12', 'customer_size': "men's US12",
@@ -1948,7 +1948,7 @@ class UpsellReplacementGuardTests(unittest.TestCase):
                       "men's US12 / US12", "men's US12 or US10", "men's US12.5"):
             with self.assertRaises(RuntimeError):
                 workflow.validate_upsell_replacement(order, {**record, 'customer_size': label}, "men's US12")
-        for change in ({'sku': 'GR29.2-SWI'}, {'main_bundle_offer': True}, {'quantity': 2},
+        for change in ({'sku': 'EXAMPLE-CURRENT-VARIANT'}, {'main_bundle_offer': True}, {'quantity': 2},
                        {'variant_title': 'M AU 4 / W AU 6'}):
             invalid = copy.deepcopy(order); invalid['line_items'][0].update(change)
             with self.assertRaises(RuntimeError):

@@ -8,7 +8,7 @@
  * Triggers: post-purchase win-back flow (day 0 thank you, day 7 review, day 21 upsell)
  * 
  * Run: node order-archived-webhook.js
- * Cron: Daily 6 AM Perth (0 22 * * * UTC)
+ * Optional workflow: configure your own schedule and timezone
  */
 
 const fs = require('fs');

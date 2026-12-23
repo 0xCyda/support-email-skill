@@ -23,6 +23,19 @@
     "full_scan_required": true
   },
   "policy_file": "config/policy.local.md",
+  "catalogue": {
+    "legacy_upsell_sku": ""
+  },
+  "tracking": {
+    "restricted_origin_suffixes": []
+  },
+  "media": {
+    "enabled": false,
+    "keywords": [],
+    "owner_bio": "",
+    "response_template": "",
+    "archive_irrelevant": false
+  },
   "warehouse": {
     "enabled": false,
     "method": "whatsapp_web",

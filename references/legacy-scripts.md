@@ -57,6 +57,27 @@ The global profile switches are setup gates, not a substitute for the per-case
 approval, send verification and duplicate-payment guards. The example read-only
 Gmail scope also prevents sends independently of the profile setting.
 
+## Store-specific exceptions and media copy
+
+No real product SKUs, founder biographies, research claims or review statistics
+are included. `catalogue.legacy_upsell_sku` defaults to empty, so the historical
+upsell exception cannot run until you configure your own exact affected SKU and
+review its eligibility rules. Tests use visibly synthetic catalogue values.
+
+Product-origin claims require human review regardless of country. There is no
+inherited manufacturing location or country-specific disclosure rule. Optional
+`tracking.restricted_origin_suffixes` starts empty; if your approved customer-link
+policy needs it, configure explicit two-letter uppercase codes and test them.
+Do not use link filtering to make false claims about a parcel or product.
+
+The optional `sos-filter.py` media workflow ships no expertise keywords or pitch
+copy. To use it, configure `media.enabled`, your own `keywords`, and an approved
+`response_template`. Supported template fields are `{store_name}`, `{store_domain}`,
+`{signature_name}` and `{owner_bio}`; every factual claim must be yours and verified.
+Leave `media.archive_irrelevant` false unless you expressly authorise that rule.
+Media sends also require the existing legacy email-send permission. This workflow
+is separate from, and does not replace or truncate, a full support scan.
+
 ## Optional dependencies
 
 - **Warehouse browser:** Browser Harness/OpenClaw and authenticated WhatsApp Web

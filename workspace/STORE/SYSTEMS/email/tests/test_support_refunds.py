@@ -54,7 +54,7 @@ class BusinessDayClockTests(unittest.TestCase):
                 self.assertEqual(refund.elapsed_business_days(start, refund.datetime.fromisoformat(end)), expected)
 
     def test_utc_timestamps_use_awst_weekday_boundaries(self):
-        # Sunday in UTC is already Monday in Perth.
+        # Sunday in UTC is already Monday in the synthetic +08 timezone.
         start = refund.datetime.fromisoformat('2026-10-04T16:30:00+00:00')
         self.assertEqual(refund.elapsed_business_days(start,
             refund.datetime.fromisoformat('2026-10-05T16:29:59+00:00')), 0)

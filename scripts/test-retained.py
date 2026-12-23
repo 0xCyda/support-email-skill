@@ -24,6 +24,8 @@ with tempfile.TemporaryDirectory(prefix='support-retained-tests-') as temporary:
     # policy, state, email address, credentials or timezone is read by this runner.
     config['timezone'] = 'Asia/Singapore'
     config['gmail']['auth'] = 'service_account'
+    config['catalogue']['legacy_upsell_sku'] = 'EXAMPLE-LEGACY-UPSELL'
+    config['tracking']['restricted_origin_suffixes'] = ['ZX']
     config['legacy'].update(enabled=True, policy_reviewed=True, allow_email_sends=True, allow_shopify_writes=True)
     fixture = Path(temporary) / 'fixture.json'
     fixture.write_text(json.dumps(config))

@@ -31,7 +31,7 @@ class TrackingFollowupTests(unittest.TestCase):
         self.case={'thread_id':'test','message_id':'a','disposition':'waiting_tracking','blocking_reason':'delivery_update_promised','tracking_reply_message_id':'s'}
         self.payload={'thread_id':'test','message_id':'a','previous_reply_message_id':'s','customer_context_fingerprint':'fp',
             'tracking_evidence':{'order_number':'ORD12345','destination_country_code':'AU','url':_public_support.expand('https://__STORE_DOMAIN__/apps/parcelpanel?nums=TEST'),
-                'checked_at':datetime.now(timezone.utc).isoformat(),'rendered_match':True,'actual_event':'Item processed in Perth',
+                'checked_at':datetime.now(timezone.utc).isoformat(),'rendered_match':True,'actual_event':'Item processed in Example City',
                 'status':'IN_TRANSIT','eta':'Tomorrow','eta_source_url':'https://auspost.com.au/mypost/track/details/TEST',
                 'estimated_delivery_start':(datetime.now(timezone.utc)+timedelta(days=1)).date().isoformat()},
             'next_action':'Review actual delivery next run','send_update':True,'send_authorized':True,'resolution_status':'verified','escalation_required':False,

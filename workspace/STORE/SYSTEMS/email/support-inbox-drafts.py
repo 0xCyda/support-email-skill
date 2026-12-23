@@ -1524,13 +1524,15 @@ def validate_saved_reply(parent: dict, raw: bytes) -> None:
 
 def validate_plain_reply(body: str) -> str:
     """Check the original text and return its customer-facing copy."""
-    # Official destination-carrier sites can expose the complete origin history.
-    # Reject CN-format international identifiers, including inside encoded URLs,
-    # on every shared draft/reply and goodwill-refund confirmation path.
-    if re.search(r"(?i)(?<![a-z0-9])[a-z]{2}\d{9}CN(?![a-z0-9])", unquote(body)):
-        raise ValueError("Origin tracking identifier is not allowed in customer replies; use a reviewed local-only link or a truthful status update without a link")
-    if re.search(r"(?i)\b(?:china|chinese|PRC)\b|\b(?:made|manufactured|produced)\s+in\s+Australia\b|\bAustralian[- ]made\b", body):
-        raise ValueError("Manufacturing-origin wording requires human review; do not disclose China origin or substitute an Australian-made claim")
+    # A deployment may restrict particular tracking formats. No origin/country
+    # restriction is inherited from another merchant.
+    suffixes = _public_support.settings().get('tracking', {}).get('restricted_origin_suffixes', [])
+    if not isinstance(suffixes, list) or any(not isinstance(s, str) or not re.fullmatch(r'[A-Z]{2}', s) for s in suffixes):
+        raise ValueError('Tracking suffix policy must contain explicit two-letter uppercase codes')
+    if suffixes and re.search(r'(?i)(?<![a-z0-9])[a-z]{2}\d{9}(?:' + '|'.join(suffixes) + r')(?![a-z0-9])', unquote(body)):
+        raise ValueError('Origin tracking identifier is restricted by your configured customer-link policy')
+    if re.search(r"(?i)\b(?:made|manufactured|produced)\s+in\b|\bsourced\s+from\b|\bcountry\s+of\s+origin\b|\b[a-z]+[- ]made\b", body):
+        raise ValueError('Product-origin claims require human review and verified facts under your local policy')
     if re.search(r"(?i)\bi\s+(?:don['’]t|do\s+not)\s+want\s+to\s+assume\b", body):
         raise ValueError("State verified support facts directly; check unresolved details before asking the customer")
     if "\u2014" in body:

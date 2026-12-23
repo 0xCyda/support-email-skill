@@ -1201,10 +1201,13 @@ def upsell_customer_size_matches(value, intended):
 
 
 def validate_upsell_replacement(order, record, body):
-    """Only the historical GR23.4-SWI third-upsell configuration error, not general replacements."""
+    """Only an explicitly configured historical upsell exception, not general replacements."""
+    expected_sku = _public_support.settings().get('catalogue', {}).get('legacy_upsell_sku')
+    if not expected_sku:
+        raise RuntimeError('Configure your own historical upsell SKU before using this exception')
     lines = [i for i in order.get('line_items', []) if i.get('requires_shipping') is True
              and 'sampleproduct' in str(i.get('title', '')).lower()
-             and not i.get('main_bundle_offer') and i.get('sku') == 'GR23.4-SWI']
+             and not i.get('main_bundle_offer') and i.get('sku') == expected_sku]
     if (order.get('line_items_complete') is not True or len(lines) != 1
             or lines[0].get('quantity') != 1 or lines[0].get('current_quantity') != 1
             or record.get('quantity') != 1
